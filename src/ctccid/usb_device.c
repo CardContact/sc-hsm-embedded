@@ -118,7 +118,8 @@ int isSupported(struct libusb_device_descriptor *desc)
 	     (desc->idProduct == UTRUST_JCOP2_DEVICE_ID) ||
 	     (desc->idProduct == UTRUST_2700R_DEVICE_ID) ||
 	     (desc->idProduct == UTRUST_SAM_DEVICE_ID) ||
-         (desc->idProduct == UTRUST_FLEX_DEVICE_ID))) {
+	     (desc->idProduct == UTRUST_FLEX_DEVICE_ID) ||
+	     (desc->idProduct == UTRUST_MINI_TOKEN_ID))) {
 		return 1;
 	}
 
