@@ -315,7 +315,9 @@ CK_DECLARE_FUNCTION(CK_RV, C_Login)(
 	}
 
 	if (userType == CKU_USER || userType == CKU_CONTEXT_SPECIFIC) {
-		if (!(token->info.flags & CKF_USER_PIN_INITIALIZED)) {
+		if (!(token->info.flags & CKF_USER_PIN_INITIALIZED) &&
+			!((token->info.flags & CKF_PROTECTED_AUTHENTICATION_PATH) &&
+			!pPin && !ulPinLen && token->loginURL[0])) {
 			p11UnlockMutex(context->mutex);
 			FUNC_RETURNS(CKR_USER_PIN_NOT_INITIALIZED);
 		}
